@@ -1,0 +1,3 @@
+export const API=import.meta.env.VITE_API_URL||'http://localhost:5000/api'; export const ASSET=import.meta.env.VITE_ASSET_URL||'http://localhost:5000';
+export async function api(path,options={}){const token=localStorage.getItem('velours_token');const headers={...(options.body instanceof FormData?{}:{'Content-Type':'application/json'}),...(token?{Authorization:`Bearer ${token}`}:{}) ,...(options.headers||{})};const res=await fetch(`${API}${path}`,{...options,headers});let data={};try{data=await res.json()}catch{}if(!res.ok)throw new Error(data.message||'Une erreur est survenue.');return data}
+export const img=src=>!src?'':src.startsWith('http')?src:`${ASSET}${src}`;
